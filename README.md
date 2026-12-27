@@ -1,37 +1,66 @@
-Projeto referente à SPRINT 5
+**Français** | [English](README.en.md) | [Português](README.pt.md)
 
-# **Análise de Preço de Veículos**
+# Analyse des prix de véhicules d'occasion
 
-### **Descrição do projeto**
+**Question :** qu'est-ce qui fait varier le prix affiché d'un véhicule d'occasion?
 
-Com o intuido de desnvolver um aplicativo web através de Streamlit, Pandas e Ploty Express para visualizar as informações sobre os veículos anunciados. Apresentamos uma análise exploratória de dados de anuncios de veículos usados.
+Analyse exploratoire de **51 525 annonces** publiées entre mai 2018 et avril 2019, accompagnée d'une application web interactive.
 
-### **Funcionalidades**
+**[Ouvrir l'application](https://analise-dados-veiculos.onrender.com/)** (hébergement gratuit : le premier chargement peut prendre quelques minutes)
 
-Temos dois gráficos interativos:
+## Résultats
 
-1. Histograma de Preço: apresenta a distribuição dos preços dois veículos anunciados;
-2. Gráfico de Dispersão: apresenta a relação da quilometragem (odometro do veículo) e o preço do veículo para a venda.
+### 1. Le compteur pèse lourd sur le prix
+Le prix médian passe de 20 500 $ (0 à 50 000 au compteur) à 4 500 $ (plus de 200 000).
 
-Os gráficos foram feitos de forma utilizando o Plotly Express e são exibidos no aplicativo desenvolvido com Streamlit.
+![Prix médian selon la valeur du compteur](images/price_by_odometer_fr.png)
 
-### **Tecnologias Utilizadas**
+### 2. Les truck et pickup sont les plus chers
+Leur prix médian est de 15 300 $ et 14 400 $, contre environ 6 000 $ pour une berline (sedan).
 
-* Python;
-* Pandas;
-* Streamlit;
-* Plotly Express;
-* Jupyther Notebook.
+![Prix médian par type de véhicule](images/price_by_type_fr.png)
 
-### **Arquivos do projeto**
+### 3. Les 4x4 sont affichés plus cher
+L'écart de prix médian est de 116 % pour les pickup, 72 % pour les truck et 22 % pour les SUV.
 
-* app.py;
-* vehicles.csv;
-* notebooks/EDA.ipynb;
-* requirements.txt.
+![Prix médian des 4x4 et des autres véhicules](images/price_by_4wd_fr.png)
 
-##### **URL do aplicativo no Render**
+## Préparation des données
 
-[analise-dados-veiculos.onrender.com](https://analise-dados-veiculos.onrender.com/)
+| Problème | Décision |
+|---|---|
+| 798 annonces à 1 $, surtout des véhicules récents | Prix fictif probable : seuls les prix de 500 $ à 100 000 $ sont gardés dans les graphiques ci-dessus (1 086 annonces retirées, soit 2,1 %) |
+| `is_4wd` contient seulement 1 ou une valeur vide | Vide interprété comme « non 4x4 » |
+| `model_year` et `cylinders` manquants | Médiane par modèle |
+| `odometer` manquant | Notebook : médiane par modèle et année. Graphiques ci-dessus : annonces sans compteur exclues du premier graphique |
+| `paint_color` manquant | Catégorie `unknown` |
 
-Como utilizo do plano gratuito no Render, o aplicativo pode levar alguns minutos para abrir.
+## Limites
+
+- Il s'agit de prix demandés, pas de prix de vente.
+- Les écarts montrent une association, pas une cause. L'âge et l'état des véhicules jouent aussi.
+- Le fichier ne précise ni la devise ni l'unité du compteur.
+
+## Outils
+
+Python, pandas, Plotly Express, Matplotlib, Streamlit, Jupyter Notebook
+
+## Structure
+
+```
+app.py                       Application Streamlit
+notebooks/EDA.ipynb          Nettoyage et analyse exploratoire (en portugais)
+scripts/generate_charts.py   Graphiques de cette page
+vehicles.csv                 Données
+```
+
+## Exécution
+
+```bash
+pip install -r requirements.txt matplotlib
+streamlit run app.py
+python scripts/generate_charts.py
+```
+
+---
+Projet réalisé par Jorge Manoel Serafim dans le cadre de la formation en analyse de données de TripleTen.
