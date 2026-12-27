@@ -6,7 +6,7 @@
 
 Exploratory analysis of **51,525 listings** posted between May 2018 and April 2019, with an interactive web app.
 
-**[Open the app](https://analise-dados-veiculos.onrender.com/)** (free hosting: the first load can take a few minutes)
+**[Open the app](https://analise-dados-veiculos.onrender.com/?lang=en)** (free hosting: the first load can take a few minutes)
 
 ## Findings
 

@@ -6,7 +6,7 @@
 
 Análise exploratória de **51.525 anúncios** publicados entre maio de 2018 e abril de 2019, com um aplicativo web interativo.
 
-**[Abrir o aplicativo](https://analise-dados-veiculos.onrender.com/)** (hospedagem gratuita: o primeiro carregamento pode levar alguns minutos)
+**[Abrir o aplicativo](https://analise-dados-veiculos.onrender.com/?lang=pt)** (hospedagem gratuita: o primeiro carregamento pode levar alguns minutos)
 
 ## Resultados
 

@@ -6,7 +6,7 @@
 
 Analyse exploratoire de **51 525 annonces** publiées entre mai 2018 et avril 2019, accompagnée d'une application web interactive.
 
-**[Ouvrir l'application](https://analise-dados-veiculos.onrender.com/)** (hébergement gratuit : le premier chargement peut prendre quelques minutes)
+**[Ouvrir l'application](https://analise-dados-veiculos.onrender.com/?lang=fr)** (hébergement gratuit : le premier chargement peut prendre quelques minutes)
 
 ## Résultats
 
